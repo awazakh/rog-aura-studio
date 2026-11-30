@@ -1,0 +1,8 @@
+[package]
+name = "nvapi-illum"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust wrapper around runtime nvapi64.dll GPU illumination API (NvAPI_GPU_ClientIllumZonesGet/SetControl)"
+
+[build-dependencies]
+cc = "1.2"

@@ -1,0 +1,6 @@
+target/
+releases/
+*.exe
+*.tmp
+*.log
+.config/

@@ -1,0 +1,38 @@
+[workspace]
+members = [".", "crates/nvapi-illum"]
+
+[package]
+name = "rog-aura-studio"
+version = "1.0.0"
+edition = "2021"
+description = "Unified Safe Rust + GPUI RGB Studio for ASUS Aura Motherboard, ARGB, Mouse, GPU, and RAM via HID, NVAPI, and OpenRGB SDK"
+
+[lib]
+name = "rog_aura_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rog-aura-studio"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"
+# Uses GPUI runtime Direct3D shader compilation (d3dcompiler_47.dll) cleanly without Windows SDK fxc.exe.
+debug-assertions = true
+
+[dependencies]
+gpui = { version = "0.2.2", default-features = false, features = ["font-kit", "windows-manifest"] }
+hidapi = "2.6.7"
+tray-icon = "0.27.0"
+single-instance = "0.3.3"
+windows-registry = "0.5"
+async-channel = "2.5"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+nvapi-illum = { path = "crates/nvapi-illum" }
+
+[dev-dependencies]
+proptest = "1.12.0"
